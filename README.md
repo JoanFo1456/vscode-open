@@ -9,14 +9,6 @@ A [Pelican Panel](https://pelican.dev) plugin that adds an **Open in VS Code** b
 - VS Code gets an API key for your **whole account**, listed under **API Keys** as "VS Code (computer name)". Delete it there to revoke access.
 - Behind a reverse proxy, set `TRUSTED_PROXIES`, or all users share one sign-in rate limit.
 
-## Tests
-
-From the panel root:
-
-```bash
-vendor/bin/pest --bootstrap plugins/vscode-open/tests/bootstrap.php plugins/vscode-open/tests
-```
-
 ## License
 
-AGPL-3.0-or-later
+AGPL-3.0
