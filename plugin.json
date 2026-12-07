@@ -1,0 +1,22 @@
+{
+    "id": "vscode-open",
+    "name": "Open in VS Code",
+    "author": "JoanFo",
+    "version": "1.0.0",
+    "description": "Adds an Open in VS Code button to servers, which signs the Pelican Servers extension in with a one-time code",
+    "category": "plugin",
+    "url": null,
+    "update_url": null,
+    "namespace": "JoanFo\\VscodeOpen",
+    "class": "VscodeOpenPlugin",
+    "panels": [
+        "server"
+    ],
+    "panel_version": null,
+    "api_version": 1,
+    "composer_packages": null,
+    "meta": {
+        "status": "enabled",
+        "status_message": null
+    }
+}
