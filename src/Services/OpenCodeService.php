@@ -41,7 +41,7 @@ class OpenCodeService
         ], fn (string $path) => $path !== '');
         $paths = array_map(fn (string $path) => rtrim(strtr(base64_encode($path), '+/', '-_'), '='), $paths);
 
-        return 'vscode://joanfo.pelican-servers/open?' . http_build_query([
+        return 'vscode://joanfo1456.pelican-servers/open?' . http_build_query([
             'panel' => rtrim((string) config('app.url'), '/'),
             'server' => $server->uuid,
             'code' => $this->issue($user, $server),

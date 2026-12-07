@@ -57,7 +57,7 @@ class ActionTest extends TestCase
         $page->callAction(TestAction::make('openInVsCode')->table());
 
         $script = json_encode($page->effects['xjs'] ?? []);
-        $this->assertStringContainsString('joanfo.pelican-servers', $script);
+        $this->assertStringContainsString('joanfo1456.pelican-servers', $script);
         $this->assertStringContainsString('folder=' . rtrim(base64_encode('plugins/Essentials'), '='), $script);
     }
 

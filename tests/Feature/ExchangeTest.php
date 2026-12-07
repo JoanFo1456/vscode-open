@@ -47,7 +47,7 @@ class ExchangeTest extends TestCase
 
         $link = $this->app->make(OpenCodeService::class)->link($user, $server);
 
-        $this->assertStringStartsWith('vscode://joanfo.pelican-servers/open?', $link);
+        $this->assertStringStartsWith('vscode://joanfo1456.pelican-servers/open?', $link);
         parse_str((string) parse_url($link, PHP_URL_QUERY), $query);
         $this->assertSame('https://panel.example.com', $query['panel']);
         $this->assertSame($server->uuid, $query['server']);
