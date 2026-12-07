@@ -32,7 +32,7 @@ class OpenCodeService
      * @param  ?string  $file  a file to open after the server folder
      * @param  ?string  $folder  a folder to show
      */
-    public function link(User $user, Server $server, ?string $file = null, ?string $folder = null): string
+    public function openUrl(User $user, Server $server, ?string $file = null, ?string $folder = null): string
     {
         // Base64url, because VS Code decodes the query before the extension splits it, which would break names with "&" or "+".
         $paths = array_filter([

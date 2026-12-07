@@ -65,13 +65,13 @@ class ActionTest extends TestCase
     {
         [$user, $server] = $this->generateTestAccount();
 
-        $link = $this->app->make(OpenCodeService::class)->link($user, $server, file: '/config/a & b+c?.yml');
+        $link = $this->app->make(OpenCodeService::class)->openUrl($user, $server, file: '/config/a & b+c?.yml');
 
         parse_str((string) parse_url($link, PHP_URL_QUERY), $query);
         $this->assertSame('config/a & b+c?.yml', base64_decode(strtr($query['file'], '-_', '+/')));
         $this->assertArrayNotHasKey('folder', $query);
 
-        parse_str((string) parse_url($this->app->make(OpenCodeService::class)->link($user, $server, folder: '/'), PHP_URL_QUERY), $query);
+        parse_str((string) parse_url($this->app->make(OpenCodeService::class)->openUrl($user, $server, folder: '/'), PHP_URL_QUERY), $query);
         $this->assertArrayNotHasKey('folder', $query);
     }
 

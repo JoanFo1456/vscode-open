@@ -26,7 +26,7 @@ class OpenInVsCodeAction
             ->action(function (Component $livewire, OpenCodeService $codes) {
                 [$user, $server] = self::context() ?? abort(403);
 
-                $link = $codes->link(
+                $link = $codes->openUrl(
                     $user,
                     $server,
                     file: $livewire instanceof EditFiles ? $livewire->path : null,

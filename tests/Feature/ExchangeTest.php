@@ -45,7 +45,7 @@ class ExchangeTest extends TestCase
         config()->set('app.url', 'https://panel.example.com/');
         [$user, $server] = $this->generateTestAccount();
 
-        $link = $this->app->make(OpenCodeService::class)->link($user, $server);
+        $link = $this->app->make(OpenCodeService::class)->openUrl($user, $server);
 
         $this->assertStringStartsWith('vscode://joanfo1456.pelican-servers/open?', $link);
         parse_str((string) parse_url($link, PHP_URL_QUERY), $query);
