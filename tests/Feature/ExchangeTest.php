@@ -166,6 +166,42 @@ class ExchangeTest extends TestCase
         $this->assertSame(1, ApiKey::count());
     }
 
+    public function test_hitting_the_key_limit_does_not_use_up_the_code(): void
+    {
+        config()->set('panel.api.key_limit', 1);
+        [$user, $server] = $this->generateTestAccount();
+        $user->createToken('existing', []);
+        $code = $this->issue($user, $server);
+
+        $this->exchange($code, $server->uuid)->assertStatus(400);
+        ApiKey::query()->delete();
+
+        $this->exchange($code, $server->uuid)->assertOk();
+    }
+
+    public function test_the_memo_names_the_device(): void
+    {
+        [$user, $server] = $this->generateTestAccount();
+
+        $key = $this->postJson('/vscode-open/exchange', ['code' => $this->issue($user, $server), 'server' => $server->uuid, 'device' => 'DESKTOP-1.lan'])
+            ->assertOk()->json('api_key');
+
+        $this->assertSame('VS Code (DESKTOP-1.lan)', ApiKey::findToken($key)->memo);
+    }
+
+    public function test_a_bad_device_label_is_rejected_without_using_up_the_code(): void
+    {
+        [$user, $server] = $this->generateTestAccount();
+        $code = $this->issue($user, $server);
+
+        foreach (['me@example.com', str_repeat('a', 65), "a\nb", '<b>', ['x']] as $device) {
+            $this->postJson('/vscode-open/exchange', ['code' => $code, 'server' => $server->uuid, 'device' => $device])->assertStatus(422);
+        }
+
+        $this->assertSame(0, ApiKey::count());
+        $this->exchange($code, $server->uuid)->assertOk();
+    }
+
     public function test_the_endpoint_is_throttled_and_has_no_session_or_csrf_middleware(): void
     {
         [, $server] = $this->generateTestAccount();

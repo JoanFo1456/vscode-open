@@ -26,14 +26,36 @@ class OpenCodeService
         return $code;
     }
 
-    /** The vscode:// address handled by the Pelican Servers extension. */
-    public function link(User $user, Server $server): string
+    /**
+     * The vscode:// address handled by the Pelican Servers extension.
+     *
+     * @param  ?string  $file  a file to open after the server folder
+     * @param  ?string  $folder  a folder to show
+     */
+    public function link(User $user, Server $server, ?string $file = null, ?string $folder = null): string
     {
+        // Base64url, because VS Code decodes the query before the extension splits it, which would break names with "&" or "+".
+        $paths = array_filter([
+            'file' => trim((string) $file, '/'),
+            'folder' => trim((string) $folder, '/'),
+        ], fn (string $path) => $path !== '');
+        $paths = array_map(fn (string $path) => rtrim(strtr(base64_encode($path), '+/', '-_'), '='), $paths);
+
         return 'vscode://joanfo.pelican-servers/open?' . http_build_query([
             'panel' => rtrim((string) config('app.url'), '/'),
             'server' => $server->uuid,
             'code' => $this->issue($user, $server),
-        ], '', '&', PHP_QUERY_RFC3986);
+        ] + $paths, '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /**
+     * Looks at a code without using it up.
+     *
+     * @return array{user_id: int, server_uuid: string}|null
+     */
+    public function peek(string $code): ?array
+    {
+        return Cache::get(self::cacheKey($code));
     }
 
     /**

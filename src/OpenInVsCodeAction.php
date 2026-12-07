@@ -2,6 +2,8 @@
 
 namespace JoanFo\VscodeOpen;
 
+use App\Filament\Server\Resources\Files\Pages\EditFiles;
+use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\Server;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -12,9 +14,11 @@ use Livewire\Component;
 
 class OpenInVsCodeAction
 {
+    public const NAME = 'openInVsCode';
+
     public static function make(): Action
     {
-        return Action::make('openInVsCode')
+        return Action::make(self::NAME)
             ->label('Open in VS Code')
             ->icon('tabler-brand-vscode')
             ->color('gray')
@@ -22,7 +26,14 @@ class OpenInVsCodeAction
             ->action(function (Component $livewire, OpenCodeService $codes) {
                 [$user, $server] = self::context() ?? abort(403);
 
-                $livewire->js('window.location.href = ' . Js::from($codes->link($user, $server)));
+                $link = $codes->link(
+                    $user,
+                    $server,
+                    file: $livewire instanceof EditFiles ? $livewire->path : null,
+                    folder: $livewire instanceof ListFiles ? $livewire->path : null,
+                );
+
+                $livewire->js('window.location.href = ' . Js::from($link));
             });
     }
 
