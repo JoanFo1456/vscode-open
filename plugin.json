@@ -2,7 +2,7 @@
   "id": "vscode-open",
   "name": "Open in VS Code",
   "author": "JoanFo",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Adds an Open in VS Code button to your servers, for the Pelican Servers (unofficial) extension",
   "category": "plugin",
   "url": "https://github.com/JoanFo1456/vscode-open",
@@ -12,7 +12,7 @@
   "panels": [
     "server"
   ],
-  "panel_version": null,
+  "panel_version": "^1.0.0-rc.5",
   "api_version": 1,
   "composer_packages": null
 }
