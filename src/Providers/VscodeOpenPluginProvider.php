@@ -3,9 +3,7 @@
 namespace JoanFo\VscodeOpen\Providers;
 
 use App\Enums\HeaderActionPosition;
-use App\Filament\Server\Pages\Console;
 use App\Filament\Server\Resources\Files\Pages\EditFiles;
-use Filament\Support\Enums\Size;
 use Illuminate\Support\ServiceProvider;
 use JoanFo\VscodeOpen\FileToolbar;
 use JoanFo\VscodeOpen\OpenInVsCodeAction;

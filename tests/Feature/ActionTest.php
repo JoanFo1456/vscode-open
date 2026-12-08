@@ -2,7 +2,6 @@
 
 namespace JoanFo\VscodeOpen\Tests\Feature;
 
-use App\Filament\Server\Pages\Console;
 use App\Filament\Server\Resources\Files\Pages\EditFiles;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\User;
