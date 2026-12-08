@@ -16,7 +16,6 @@ class VscodeOpenPluginProvider extends ServiceProvider
     {
         $this->loadRoutesFrom(dirname(__DIR__, 2) . '/routes/web.php');
 
-        Console::registerCustomHeaderActions(HeaderActionPosition::Before, OpenInVsCodeAction::make()->size(Size::ExtraLarge));
         EditFiles::registerCustomHeaderActions(HeaderActionPosition::Before, OpenInVsCodeAction::make());
         FileToolbar::register();
     }

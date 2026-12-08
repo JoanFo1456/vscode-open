@@ -1,6 +1,6 @@
 # Open in VS Code
 
-A [Pelican Panel](https://pelican.dev) plugin that adds an **Open in VS Code** button to a server's console, file list and file editor. It works with the [Pelican Servers (unofficial)](https://github.com/JoanFo1456/pelican-vscode) extension.
+A [Pelican Panel](https://pelican.dev) plugin that adds an **Open in VS Code** button to a server's file list and file editor. It works with the [Pelican Servers (unofficial)](https://github.com/JoanFo1456/pelican-vscode) extension.
 
 
 ## Good to know

@@ -29,9 +29,9 @@ class ActionTest extends TestCase
         $this->app->register(VscodeOpenPluginProvider::class);
     }
 
-    public function test_the_button_is_added_to_the_console_and_editor_headers(): void
+    public function test_the_button_is_added_to_the_editor_header(): void
     {
-        foreach ([Console::class, EditFiles::class] as $page) {
+        foreach ([EditFiles::class] as $page) {
             $names = array_map(
                 fn ($action) => method_exists($action, 'getName') ? $action->getName() : null,
                 (new ReflectionMethod($page, 'getHeaderActions'))->invoke(new $page()),
